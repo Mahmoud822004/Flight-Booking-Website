@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Additional Info - Flight Booking</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Complete Your Profile</h1>
+        <form action="php/additional_info.php" method="post" enctype="multipart/form-data">
+            <div id="company-fields" style="display: none;">
+                <label for="bio">Bio:</label>
+                <textarea id="bio" name="bio"></textarea>
+
+                <label for="address">Address:</label>
+                <textarea id="address" name="address"></textarea>
+
+                <label for="location">Location:</label>
+                <input type="text" id="location" name="location">
+
+                <label for="logo">Logo Image:</label>
+                <input type="file" id="logo" name="logo" accept="image/*">
+            </div>
+
+            <div id="passenger-fields" style="display: none;">
+                <label for="photo">Photo:</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+
+                <label for="passport">Passport Image:</label>
+                <input type="file" id="passport" name="passport" accept="image/*">
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            var userType = '<?php echo $_SESSION["user_type"]; ?>';
+            if (userType === 'company') {
+                $('#company-fields').show();
+            } else if (userType === 'passenger') {
+                $('#passenger-fields').show();
+            }
+        });
+    </script>
+</body>
+</html>
